@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const BASE = '/api/v1';
 
 const app = express();
@@ -432,6 +432,14 @@ app.get(BASE + '/admin/subscriptions', (req, res) => {
   const user = req.user;
   if (!user || user.role !== 'admin') return res.status(403).json({ status:'error', message:'Forbidden' });
   res.json(db.subscriptions);
+});
+
+
+// Admin: get rush hours
+app.get(BASE + '/admin/rush-hours', (req, res) => {
+  const user = req.user;
+  if (!user || user.role !== 'admin') return res.status(403).json({ status:'error', message:'Forbidden' });
+  res.json(db.rushHours);
 });
 
 // Start server
